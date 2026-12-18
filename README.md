@@ -28,6 +28,8 @@ O **Auxiliador IA** é uma aplicação web que atua como assistente de estudos, 
 - Redirecionamento para dashboard após login
 - Link para cadastro de nova conta
 
+![Tela de Login](image0.png)
+
 ### 2. Tela de Cadastro (`/register`)
 - Registro de novo usuário (email/senha)
 - Validação de senha (mínimo 6 caracteres)
@@ -41,6 +43,8 @@ O **Auxiliador IA** é uma aplicação web que atua como assistente de estudos, 
   - Configurações/Perfil
 - Cards de estatísticas (usuários, arquivos, uptime)
 - Status dos serviços (API FastAPI, Ollama, Banco de Dados)
+
+![Visão Geral do Sistema](image1.png)
 
 ### 4. Conversa/Chat (`/conversa`) - Funcionalidade Principal
 - Interface de chat com IA
@@ -59,6 +63,8 @@ O **Auxiliador IA** é uma aplicação web que atua como assistente de estudos, 
 
 ### 6. Enviar Arquivos (`/enviar-arquivos`)
 - Upload de documentos para análise
+
+![Envio de Arquivos](image2.png)
 
 ### 7. Histórico (`/historico`)
 - Visualização do histórico de conversas
