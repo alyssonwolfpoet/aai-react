@@ -79,6 +79,8 @@ O **Auxiliador IA** é uma aplicação web que atua como assistente de estudos, 
 
 O arquivo `Storyboard Wireframe do Auxiliador IA.png` contém o wireframe inicial do sistema, mostrando o fluxo de navegação e layout das principais telas.
 
+![Storyboard Wireframe do Auxiliador IA](Storyboard%20Wireframe%20do%20Auxiliador%20IA.png)
+
 ## 🚀 Como Executar
 
 ### Pré-requisitos
