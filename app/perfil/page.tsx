@@ -1,10 +1,10 @@
 "use client";
 
-import { Box, Button, TextField, Select, MenuItem, FormControl, FormLabel, Checkbox, Typography } from "@mui/material";
+import { Box, Button, TextField, Select, MenuItem, FormControl, FormLabel, Checkbox, Typography, SelectChangeEvent } from "@mui/material";
 import { DashboardLayout } from "@/app/components/DashboardLayout";
 
 export default function PerfilPage() {
-  const handleThemeChange = (event: React.ChangeEvent<{ value: unknown }>) => {
+  const handleThemeChange = (event: SelectChangeEvent<string>) => {
     console.log("Theme changed to:", event.target.value);
   };
 

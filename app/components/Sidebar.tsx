@@ -7,6 +7,7 @@ import {
   Box,
   List,
   ListItem,
+  ListItemButton,
   ListItemIcon,
   ListItemText,
   Typography,
@@ -81,24 +82,26 @@ export function Sidebar({ isAdmin = false }: { isAdmin?: boolean }) {
           {navigationItems.map((item) => (
             <ListItem
               key={item.href}
-              button
-              component={Link}
-              href={item.href}
-              selected={pathname === item.href}
-              sx={{
-                borderRadius: 2,
-                mx: 1,
-                mb: 0.5,
-                "&.Mui-selected": {
-                  backgroundColor: "primary.main",
-                  color: "white",
-                  "&:hover": { backgroundColor: "primary.dark" },
-                  "& .MuiListItemIcon-root": { color: "white" },
-                },
-              }}
+              sx={{ borderRadius: 2, mx: 1, mb: 0.5 }}
+              component="div"
             >
-              <ListItemIcon sx={{ minWidth: 40 }}>{item.icon}</ListItemIcon>
-              <ListItemText primary={item.label} />
+              <Link href={item.href}>
+                <ListItemButton
+                  selected={pathname === item.href}
+                  sx={{
+                    borderRadius: 2,
+                    "&.Mui-selected": {
+                      backgroundColor: "primary.main",
+                      color: "white",
+                      "&:hover": { backgroundColor: "primary.dark" },
+                      "& .MuiListItemIcon-root": { color: "white" },
+                    },
+                  }}
+                >
+                  <ListItemIcon sx={{ minWidth: 40 }}>{item.icon}</ListItemIcon>
+                  <ListItemText primary={item.label} />
+                </ListItemButton>
+              </Link>
             </ListItem>
           ))}
         </List>
@@ -112,24 +115,26 @@ export function Sidebar({ isAdmin = false }: { isAdmin?: boolean }) {
               {adminNavigationItems.map((item) => (
                 <ListItem
                   key={item.href}
-                  button
-                  component={Link}
-                  href={item.href}
-                  selected={pathname === item.href}
-                  sx={{
-                    borderRadius: 2,
-                    mx: 1,
-                    mb: 0.5,
-                    "&.Mui-selected": {
-                      backgroundColor: "primary.main",
-                      color: "white",
-                      "&:hover": { backgroundColor: "primary.dark" },
-                      "& .MuiListItemIcon-root": { color: "white" },
-                    },
-                  }}
+                  sx={{ borderRadius: 2, mx: 1, mb: 0.5 }}
+                  component="div"
                 >
-                  <ListItemIcon sx={{ minWidth: 40 }}>{item.icon}</ListItemIcon>
-                  <ListItemText primary={item.label} />
+                  <Link href={item.href}>
+                    <ListItemButton
+                      selected={pathname === item.href}
+                      sx={{
+                        borderRadius: 2,
+                        "&.Mui-selected": {
+                          backgroundColor: "primary.main",
+                          color: "white",
+                          "&:hover": { backgroundColor: "primary.dark" },
+                          "& .MuiListItemIcon-root": { color: "white" },
+                        },
+                      }}
+                    >
+                      <ListItemIcon sx={{ minWidth: 40 }}>{item.icon}</ListItemIcon>
+                      <ListItemText primary={item.label} />
+                    </ListItemButton>
+                  </Link>
                 </ListItem>
               ))}
             </List>

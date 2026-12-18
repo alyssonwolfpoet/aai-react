@@ -95,9 +95,11 @@ export default function LoginPage() {
           </Button>
         </form>
       </Box>
-      <LinkNext href="/register" sx={{ textDecoration: "underline", color: "primary", mt: 2, display: "block" }}>
-        Ainda não tem conta? Cadastre-se
-      </LinkNext>
+      <Box sx={{ mt: 2, display: "block" }}>
+        <LinkNext href="/register" style={{ textDecoration: "underline", color: "var(--mui-palette-primary-main)" }}>
+          Ainda não tem conta? Cadastre-se
+        </LinkNext>
+      </Box>
     </Box>
   );
 }

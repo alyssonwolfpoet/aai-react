@@ -82,7 +82,7 @@ export default function RegisterPage() {
             fullWidth
             margin="normal"
             required
-            minLength={6}
+            inputProps={{ minLength: 6 }}
           />
           {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
           <Button
@@ -98,9 +98,11 @@ export default function RegisterPage() {
           </Button>
         </form>
       </Box>
-      <LinkNext href="/login" sx={{ textDecoration: "underline", color: "primary", mt: 2, display: "block" }}>
-        Já tem conta? Entre aqui
-      </LinkNext>
+      <Box sx={{ mt: 2, display: "block" }}>
+        <LinkNext href="/login" style={{ textDecoration: "underline", color: "var(--mui-palette-primary-main)" }}>
+          Já tem conta? Entre aqui
+        </LinkNext>
+      </Box>
     </Box>
   );
 }

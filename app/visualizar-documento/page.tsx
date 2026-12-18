@@ -25,7 +25,7 @@ export default function VisualizarDocumentoPage() {
           </Box>
           <Box sx={{ display: "flex", gap: 1 }}>
             <IconButton aria-label="Tela cheia"><Fullscreen /></IconButton>
-            <IconButton aria-label="Baixar" startIcon={<Download />}>Baixar</IconButton>
+            <Button variant="text" aria-label="Baixar" startIcon={<Download />}>Baixar</Button>
           </Box>
         </Box>
         
