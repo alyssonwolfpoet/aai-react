@@ -20,6 +20,30 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## 🎨 Material UI Integration
+
+This project includes Material UI (MUI) integration with Next.js App Router:
+
+### Key Features
+- **AppRouterCacheProvider**: Collects MUI System CSS on the server, ensuring styles are appended to `<head>` and not rendered in `<body>` (fixes [mui/material-ui#26561](https://github.com/mui/material-ui/issues/26561))
+- **Roboto Font Optimization**: Integrated with Next.js font optimization for proper MUI typography letter-spacing
+- **Geist + Roboto**: Both fonts combined - Geist (original) + Roboto (MUI-optimized)
+
+### Configuration
+The integration is configured in `app/layout.tsx`:
+- `AppRouterCacheProvider` wraps the `<body>` element
+- `Roboto` font from `next/font/google` with weights 300, 400, 500, 700
+- Combined className: `${geistSans.variable} ${geistMono.variable} ${roboto.className} h-full antialiased`
+
+### Using MUI Components
+```tsx
+import Button from '@mui/material/Button';
+import TextField from '@mui/material/TextField';
+
+<Button variant="contained">Click me</Button>
+<TextField label="Input" />
+```
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
