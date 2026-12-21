@@ -1,10 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Box } from "@mui/material";
 
 export default function Home() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-zinc-50 via-white to-zinc-100">
-      <Container maxWidth="lg" sx={{ py: 16, textAlign: "center" }}>
+      <Box maxWidth="lg" sx={{ py: 16, textAlign: "center", display: "flex", flexDirection: "column", justifyContent: "center" }}>
         <CssBaseline />
 
         <Box sx={{ mb: 8 }}>
