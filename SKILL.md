@@ -72,10 +72,23 @@ Cada skill contém: `AGENTS.md` (guia completo), `SKILL.md` (entry point), `READ
 - `README.md` — início rápido, integração MUI, deploy na Vercel
 - `.github/CONTRIBUTING.md` — setup, estrutura, scripts, código style, deploy
 
-### Online
-- Next.js: https://nextjs.org/docs
-- MUI: https://mui.com/
+### Online (documentação oficial MUI)
+
+- MUI Getting Started: https://mui.com/material-ui/getting-started/
 - MUI + Next.js integration: https://mui.com/material-ui/integrations/nextjs/
+- MUI theming: https://mui.com/material-ui/customization/theming/
+- MUI CSS theme variables: https://mui.com/material-ui/customization/css-theme-variables/
+- Next.js: https://nextjs.org/docs
+
+#### Principais pontos da integração MUI + Next.js (documentação oficial)
+
+1. **AppRouterCacheProvider** — Import de `@mui/material-nextjs/v15-appRouter`, envolve `<body>` para coletar CSS do MUI System no servidor e garantir que estilos vão para `<head>`, não `<body>`. Corrige issue mui/material-ui#26561.
+2. **Font optimization** — Roboto via `next/font/google` com `className` no `<html>`. Nunca definir `typography.fontFamily` como `var(--font-roboto)` no tema (remove letter-spacing).
+3. **Custom font** — Criar tema com `'use client'`, `createTheme`, `typography.fontFamily: 'var(--font-inter)'`, e aplicar `Inter` via `next/font/google` com `variable` no `<html>`.
+4. **CSS theme variables** — Habilitar `cssVariables: true` no tema.
+5. **CSS layers** — `AppRouterCacheProvider options={{ enableCssLayer: true }}` para envolver estilos MUI em `@layer mui`.
+6. **Next.js v16 Client Component restriction** — Não passar `next/link` diretamente ao `component` prop do MUI. Criar wrapper `'use client'` em `src/components/Link.tsx`.
+7. **URL-driven UI + Suspense** — Componentes cliente que usam `useSearchParams()` precisam de `<Suspense>` boundary. Evitar `fallback={null}` para UI que ocupa layout.
 
 ## Stack suportado
 
