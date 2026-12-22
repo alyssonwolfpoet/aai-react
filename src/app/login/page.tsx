@@ -4,7 +4,7 @@ import Image from "next/image";
 import React from "react";
 
 export default function LoginPage() {
-  const [email, setEmail] = React.useState("");
+  const [username, setUsername] = React.useState("");
   const [password, setPassword] = React.useState("");
   const [error, setError] = React.useState<string | null>(null);
   const [loading, setLoading] = React.useState(false);
@@ -17,10 +17,12 @@ export default function LoginPage() {
     try {
       const response = await fetch("/api/auth/login", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ email, password }),
+        // Send as form data to match OAuth2PasswordRequestForm
+        // Backend expects: username (can be email) and password
+        body: new URLSearchParams({
+          username: username,
+          password: password,
+        }),
       });
 
       if (response.ok) {
@@ -53,14 +55,14 @@ export default function LoginPage() {
 
         <form onSubmit={handleLogin} className="space-y-4">
           <div>
-            <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-zinc-300 mb-2">
-              Email
+                      <label htmlFor="username" className="block text-sm font-medium text-gray-700 dark:text-zinc-300 mb-2">
+                        Email ou nome de usuário
             </label>
             <input
-              id="email"
+                        id="username"
               type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
+                        value={username}
+                        onChange={(e) => setUsername(e.target.value)}
               required
               className="w-full px-4 py-3 border border-zinc-300 rounded-md dark:bg-zinc-700 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-primary-600 focus:border-primary-600"
               placeholder="seu@email.com"

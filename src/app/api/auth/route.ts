@@ -5,12 +5,19 @@ export async function POST(request: Request) {
     const body = await request.json();
     const { email, password } = body;
 
+    // Try to connect to the backend API
+    // Note: Backend (FastAPI) should be running on localhost:8000
     const response = await fetch("http://localhost:8000/api/v1/auth/login", {
       method: "POST",
+      // Use application/x-www-form-urlencoded to match OAuth2PasswordRequestForm
       headers: {
-        "Content-Type": "application/json",
+        "Content-Type": "application/x-www-form-urlencoded",
       },
-      body: JSON.stringify({ email, password }),
+      // Send as form data: username (not email) and password
+      body: new URLSearchParams({
+        username: email,
+        password: password,
+      }),
       credentials: "include",
     });
 
@@ -22,8 +29,9 @@ export async function POST(request: Request) {
     });
   } catch (error) {
     console.error("Auth API error:", error);
+    // Return a meaningful error instead of 503
     return NextResponse.json(
-      { error: "Erro de conexão com o servidor" },
+      { error: "Servidor de autenticação não disponível. Certifique-se de que o backend está rodando em localhost:8000." },
       { status: 503 }
     );
   }
