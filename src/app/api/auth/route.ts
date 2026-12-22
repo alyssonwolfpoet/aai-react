@@ -7,13 +7,14 @@ export async function POST(request: Request) {
 
     // Try to connect to the backend API
     // Note: Backend (FastAPI) should be running on localhost:8000
+    // The backend expects form data: username (can be email) and password
     const response = await fetch("http://localhost:8000/api/v1/auth/login", {
       method: "POST",
       // Use application/x-www-form-urlencoded to match OAuth2PasswordRequestForm
       headers: {
         "Content-Type": "application/x-www-form-urlencoded",
       },
-      // Send as form data: username (not email) and password
+      // Send as form data: username (the email sent from frontend) and password
       body: new URLSearchParams({
         username: email,
         password: password,
